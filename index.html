@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spidey Flap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="screen">
+    <h1>🕸️Spider-man Flap🕸️</h1>
+    <br>
+    <p>Select Difficulty</p>
+    <br>
+    <div class="difficulty">
+      <button class="diffBtn activeDiff" data-level="easy">Easy</button>
+      <button class="diffBtn" data-level="medium">Medium</button>
+      <button class="diffBtn" data-level="hard">Hard</button>
+    </div>
+
+    <button id="startBtn">Start Game</button>
+
+    <div class="soundToggle">
+      <button id="soundBtn">🔊 Sound: ON</button>
+    </div>
+
+
+  </div>
+
+  <!-- GAME -->
+  <div id="gameScreen" class="screen hidden">
+    <canvas id="gameCanvas"></canvas>
+    <div id="score">0</div>
+    <button id="pauseBtn">⏸ Pause</button>
+  </div>
+
+  <!-- PAUSE MENU -->
+  <div id="pauseMenu" class="screen hidden">
+    <h2>Paused</h2>
+    <button id="resumeBtn">Resume</button>
+    <button id="exitBtn">Exit</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultScreen" class="screen hidden">
+    <h2 id="statusText"></h2>
+    <p id="finalScore"></p>
+    <button id="restartBtn">Play Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

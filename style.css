@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  overflow: hidden;
+}
+
+#resultScreen {
+  position: fixed; /* ensures full screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url("assets/bg-end.jpg") no-repeat center center;
+  background-size: cover;  /* 🔥 KEY LINE */
+}
+
+#resultScreen::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+}
+
+/* Keep text above overlay */
+#resultScreen * {
+  position: relative;
+  z-index: 2;
+}
+
+#gameScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url("assets/bg-fill.jpg") no-repeat center center;
+  background-size: cover;
+}
+
+/* overlay */
+#gameScreen::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  top: 0;
+  left: 0;
+}
+
+/* keep game above */
+#gameScreen * {
+  position: relative;
+  z-index: 2;
+}
+
+/* SCREENS */
+.screen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(#29f5e063, #29f5e063);
+  transition: 0.3s;
+}
+
+#startScreen h1 {
+  position: absolute;
+  top: 80px;     /* distance from top */
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+   background: linear-gradient(45deg, yellow, orange);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#startScreen p {
+  color:white;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* BUTTONS (3D EFFECT) */
+button {
+  padding: 12px 24px;
+  margin: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+
+  background: #4CAF50;
+  color: white;
+
+  box-shadow: 0 5px 0 #2e7d32;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #2e7d32;
+}
+
+/* Difficulty */
+.difficulty button {
+  background: #2196F3;
+}
+
+.activeDiff {
+  outline: 3px solid yellow;
+}
+
+/* GAME */
+#gameCanvas {
+  background: #70c5ce;
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+#score {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 30px;
+  color: white;
+}
+
+#pauseBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* RESULT */
+/* 🎉 WIN STYLE (GREEN GLOW) */
+.win {
+  color: #00ff88;
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+  background: rgba(0,255,136,0.1);
+  padding: 10px 20px;
+  border-radius: 12px;
+
+  text-shadow:
+    0 0 10px #00ff88,
+    0 0 20px #00ff88,
+    0 0 40px #00ff88,
+    0 0 80px rgba(0,255,136,0.6);
+}
+
+/* 💀 LOSE STYLE (RED GLOW) */
+.lose {
+  color: #ffe53b;
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+  background: rgba(255,0,0,0.1);
+  padding: 10px 20px;
+  border-radius: 12px;
+
+  text-shadow:
+    0 0 10px #f1f133,
+    0 0 20px #f1f133,
+    0 0 40px #f1f133,
+    0 0 80px rgba(238, 231, 50, 0.884);
+}
+
+@keyframes glowPulse {
+  0% {
+    text-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    text-shadow:
+      0 0 20px currentColor,
+      0 0 40px currentColor;
+  }
+  100% {
+    text-shadow: 0 0 10px currentColor;
+  }
+}
+
+.win, .lose {
+  animation: glowPulse 1.5s infinite alternate, popIn 0.5s ease;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#startScreen {
+  background-image: url("assets/bg.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: black;
+  /* fills empty space */
+}
+
+#startScreen::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  /* dark overlay */
+  top: 0;
+  left: 0;
+}
+
+/* Keep content above overlay */
+#startScreen * {
+  position: relative;
+  z-index: 2;
+}
+
+#startScreen::before {
+  backdrop-filter: blur(5px);
+}
+
+#startScreen {
+  animation: zoomBg 10s infinite alternate;
+}
+
+@keyframes zoomBg {
+  from {
+    background-size: 100%;
+  }
+
+  to {
+    background-size: 110%;
+  }
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+  #startScreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  h1 {
+    font-size: 36px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  button {
+    font-size: 20px;
+    padding: 14px 28px;
+    border-radius: 14px;
+  }
+
+  .difficulty button {
+    font-size: 18px;
+    padding: 12px 20px;
+  }
+
+  #score {
+    font-size: 36px;
+    top: 15px;
+    left: 15px;
+  }
+
+  #pauseBtn {
+    font-size: 18px;
+    padding: 10px 16px;
+  }
+
+  #statusText {
+    font-size: 36px;
+  }
+
+  #finalScore {
+    font-size: 22px;
+  }
+}
+
+#finalScore {
+  color: rgb(235, 235, 228);       
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+
+  #startScreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  h1 {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  button {
+    font-size: 12px;
+    padding: 12px 20px;
+  }
+
+  #score {
+    font-size: 30px;
+  }
+
+  #statusText {
+    font-size: 30px;
+  }
+}
